@@ -1,10 +1,10 @@
-from ... import create_engine
-from ... import exc
-from ...testing.provision import create_db
-from ...testing.provision import drop_db
-from ...testing.provision import log
-from ...testing.provision import run_reap_dbs
-from ...testing.provision import update_db_opts
+from sqlalchemy import create_engine
+from sqlalchemy import exc
+from sqlalchemy.testing.provision import create_db
+from sqlalchemy.testing.provision import drop_db
+from sqlalchemy.testing.provision import log
+from sqlalchemy.testing.provision import run_reap_dbs
+from sqlalchemy.testing.provision import update_db_opts
 
 
 @update_db_opts.for_db("mssql")

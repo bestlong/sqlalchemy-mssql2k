@@ -50,8 +50,8 @@ from .base import MSDialect
 from .base import VARBINARY
 from .pyodbc import _MSNumeric_pyodbc
 from .pyodbc import MSExecutionContext_pyodbc
-from ... import types as sqltypes
-from ...connectors.mxodbc import MxODBCConnector
+from sqlalchemy import types as sqltypes
+from sqlalchemy.connectors.mxodbc import MxODBCConnector
 
 
 class _MSNumeric_mxodbc(_MSNumeric_pyodbc):

@@ -8,18 +8,18 @@
 # TODO: should be using the sys. catalog with SQL Server, not information
 # schema
 
-from ... import cast
-from ... import Column
-from ... import MetaData
-from ... import Table
-from ... import util
-from ...ext.compiler import compiles
-from ...sql import expression
-from ...types import Boolean
-from ...types import Integer
-from ...types import String
-from ...types import TypeDecorator
-from ...types import Unicode
+from sqlalchemy import cast
+from sqlalchemy import Column
+from sqlalchemy import MetaData
+from sqlalchemy import Table
+from sqlalchemy import util
+from sqlalchemy.ext.compiler import compiles
+from sqlalchemy.sql import expression
+from sqlalchemy.types import Boolean
+from sqlalchemy.types import Integer
+from sqlalchemy.types import String
+from sqlalchemy.types import TypeDecorator
+from sqlalchemy.types import Unicode
 
 
 ischema = MetaData()

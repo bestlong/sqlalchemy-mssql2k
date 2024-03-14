@@ -18,8 +18,8 @@
 """  # noqa
 from .base import MSDialect
 from .base import MSExecutionContext
-from ... import engine
-from ...connectors.zxJDBC import ZxJDBCConnector
+from sqlalchemy import engine
+from sqlalchemy.connectors.zxJDBC import ZxJDBCConnector
 
 
 class MSExecutionContext_zxjdbc(MSExecutionContext):
