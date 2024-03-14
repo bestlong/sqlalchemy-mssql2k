@@ -5,11 +5,11 @@
 # This module is part of SQLAlchemy and is released under
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 """
-.. dialect:: mssql
+.. dialect:: mssql2k
     :name: Microsoft SQL Server
 
 
-.. _mssql_external_dialects:
+.. _mssql2k_external_dialects:
 
 External Dialects
 -----------------
@@ -19,7 +19,7 @@ are third-party dialects for other DBAPI layers that are compatible
 with SQL Server. See the "External Dialects" list on the
 :ref:`dialect_toplevel` page.
 
-.. _mssql_identity:
+.. _mssql2k_identity:
 
 Auto Increment Behavior / IDENTITY Columns
 ------------------------------------------
@@ -387,7 +387,7 @@ behavior of this flag is as follows:
 * The flag can be set to either ``True`` or ``False`` when the dialect
   is created, typically via :func:`_sa.create_engine`::
 
-        eng = create_engine("mssql+pymssql://user:pass@host/db",
+        eng = create_engine("mssql2k+pymssql://user:pass@host/db",
                         deprecate_large_types=True)
 
 * Complete control over whether the "old" or "new" types are rendered is
@@ -689,35 +689,35 @@ import operator
 import re
 
 from . import information_schema as ischema
-from ... import engine
-from ... import exc
-from ... import schema as sa_schema
-from ... import sql
-from ... import types as sqltypes
-from ... import util
-from ...engine import default
-from ...engine import reflection
-from ...sql import compiler
-from ...sql import expression
-from ...sql import func
-from ...sql import quoted_name
-from ...sql import util as sql_util
-from ...types import BIGINT
-from ...types import BINARY
-from ...types import CHAR
-from ...types import DATE
-from ...types import DATETIME
-from ...types import DECIMAL
-from ...types import FLOAT
-from ...types import INTEGER
-from ...types import NCHAR
-from ...types import NUMERIC
-from ...types import NVARCHAR
-from ...types import SMALLINT
-from ...types import TEXT
-from ...types import VARCHAR
-from ...util import update_wrapper
-from ...util.langhelpers import public_factory
+from sqlalchemy import engine
+from sqlalchemy import exc
+from sqlalchemy import schema as sa_schema
+from sqlalchemy import sql
+from sqlalchemy import types as sqltypes
+from sqlalchemy import util
+from sqlalchemy.engine import default
+from sqlalchemy.engine import reflection
+from sqlalchemy.sql import compiler
+from sqlalchemy.sql import expression
+from sqlalchemy.sql import func
+from sqlalchemy.sql import quoted_name
+from sqlalchemy.sql import util as sql_util
+from sqlalchemy.types import BIGINT
+from sqlalchemy.types import BINARY
+from sqlalchemy.types import CHAR
+from sqlalchemy.types import DATE
+from sqlalchemy.types import DATETIME
+from sqlalchemy.types import DECIMAL
+from sqlalchemy.types import FLOAT
+from sqlalchemy.types import INTEGER
+from sqlalchemy.types import NCHAR
+from sqlalchemy.types import NUMERIC
+from sqlalchemy.types import NVARCHAR
+from sqlalchemy.types import SMALLINT
+from sqlalchemy.types import TEXT
+from sqlalchemy.types import VARCHAR
+from sqlalchemy.util import update_wrapper
+from sqlalchemy.util.langhelpers import public_factory
 
 
 # http://sqlserverbuilds.blogspot.com/
