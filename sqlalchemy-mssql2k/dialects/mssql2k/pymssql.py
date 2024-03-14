@@ -6,10 +6,10 @@
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 
 """
-.. dialect:: mssql+pymssql
+.. dialect:: mssql2k+pymssql
     :name: pymssql
     :dbapi: pymssql
-    :connectstring: mssql+pymssql://<username>:<password>@<freetds_name>/?charset=utf8
+    :connectstring: mssql2k+pymssql://<username>:<password>@<freetds_name>/?charset=utf8
 
 pymssql is a Python module that provides a Python DBAPI interface around
 `FreeTDS <http://www.freetds.org/>`_.
@@ -78,7 +78,7 @@ class MSDialect_pymssql(MSDialect):
     @classmethod
     def dbapi(cls):
         module = __import__("pymssql")
-        # pymmsql < 2.1.1 doesn't have a Binary method.  we use string
+        # pymssql < 2.1.1 doesn't have a Binary method.  we use string
         client_ver = tuple(int(x) for x in module.__version__.split("."))
         if client_ver < (2, 1, 1):
             # TODO: monkeypatching here is less than ideal
