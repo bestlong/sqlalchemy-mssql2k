@@ -43,7 +43,7 @@ setup(
     zip_safe=False,
     entry_points={
         "sqlalchemy.dialects": [
-            "mssql2k.pymssql = sqlalchemy_mssql2k.pymssql:Mssql2kDialect_pyodbc",
+            "mssql2k.pymssql = sqlalchemy_mssql2k.pymssql:MSDialect_pymssql",
         ]
     },
 )
