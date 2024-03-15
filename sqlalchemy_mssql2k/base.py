@@ -2480,14 +2480,7 @@ class MSDialect(default.DefaultDialect):
             )
 
     def _setup_supports_nvarchar_max(self, connection):
-        try:
-            connection.scalar(
-                sql.text("SELECT CAST('test max support' AS NVARCHAR(max))")
-            )
-        except exc.DBAPIError:
-            self._supports_nvarchar_max = False
-        else:
-            self._supports_nvarchar_max = True
+        self._supports_nvarchar_max = False
 
     def _get_default_schema_name(self, connection):
         if self.server_version_info < MS_2005_VERSION:
