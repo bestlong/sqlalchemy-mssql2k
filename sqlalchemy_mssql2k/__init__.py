@@ -5,12 +5,14 @@
 # This module is part of SQLAlchemy and is released under
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 
+__version__ = "0.0.1.dev0"
+
+from sqlalchemy.dialects import registry as _registry
+
 from . import adodbapi  # noqa
 from . import base  # noqa
-from . import mxodbc  # noqa
 from . import pymssql  # noqa
 from . import pyodbc  # noqa
-from . import zxjdbc  # noqa
 from .base import BIGINT
 from .base import BINARY
 from .base import BIT
@@ -38,7 +40,6 @@ from .base import TEXT
 from .base import TIME
 from .base import TIMESTAMP
 from .base import TINYINT
-from .base import try_cast
 from .base import UNIQUEIDENTIFIER
 from .base import VARBINARY
 from .base import VARCHAR
@@ -82,4 +83,9 @@ __all__ = (
     "XML",
     "dialect",
     "try_cast",
+)
+
+
+_registry.register(
+    "mssql2k.pymssql", "sqlalchemy_mssql2k.pymssql", "MSDialect_pymssql"
 )

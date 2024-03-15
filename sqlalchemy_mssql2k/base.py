@@ -717,7 +717,6 @@ from sqlalchemy.types import SMALLINT
 from sqlalchemy.types import TEXT
 from sqlalchemy.types import VARCHAR
 from sqlalchemy.util import update_wrapper
-from sqlalchemy.util.langhelpers import public_factory
 
 
 # http://sqlserverbuilds.blogspot.com/
@@ -1235,7 +1234,6 @@ class TryCast(sql.elements.Cast):
         super(TryCast, self).__init__(*arg, **kw)
 
 
-try_cast = public_factory(TryCast, ".dialects.mssql.try_cast")
 
 # old names.
 MSDateTime = _MSDateTime
