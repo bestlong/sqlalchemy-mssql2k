@@ -2,9 +2,21 @@ from sqlalchemy import create_engine
 from sqlalchemy import exc
 from sqlalchemy.testing.provision import create_db
 from sqlalchemy.testing.provision import drop_db
+from sqlalchemy.testing.provision import get_temp_table_name
 from sqlalchemy.testing.provision import log
 from sqlalchemy.testing.provision import run_reap_dbs
+from sqlalchemy.testing.provision import temp_table_keyword_args
 from sqlalchemy.testing.provision import update_db_opts
+
+
+@temp_table_keyword_args.for_db("mssql2k")
+def _mssql2k_temp_table_keyword_args(cfg, eng):
+    return {}
+
+
+@get_temp_table_name.for_db("mssql2k")
+def _mssql2k_get_temp_table_name(cfg, eng, base_name):
+    return "##" + base_name
 
 
 @update_db_opts.for_db("mssql")

@@ -1,0 +1,10 @@
+[project]
+name = "sqlalchemy-mssql2k"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=9.0.2",
+    "sqlalchemy>=2.0.48",
+]
