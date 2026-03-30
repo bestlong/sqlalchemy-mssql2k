@@ -46,7 +46,7 @@ from .base import VARCHAR
 from .base import XML
 
 
-base.dialect = dialect = pyodbc.dialect
+base.dialect = dialect = pymssql.dialect
 
 
 __all__ = (
