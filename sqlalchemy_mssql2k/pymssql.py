@@ -78,9 +78,13 @@ class MSDialect_pymssql(MSDialect):
 
     def _get_server_version_info(self, connection):
         vers = connection.exec_driver_sql("select @@version").scalar()
-        m = re.match(r"Microsoft .*? - (\d+).(\d+).(\d+).(\d+)", vers)
+        # Only support SQL Server 2000 version string format:
+        # "Microsoft SQL Server  2000 - 8.00.2066 (Intel X86) ..."
+        m = re.match(
+            r"Microsoft SQL Server\s+2000\s+-\s+(\d+)\.(\d+)\.(\d+)", vers
+        )
         if m:
-            return tuple(int(x) for x in m.group(1, 2, 3, 4))
+            return tuple(int(x) for x in m.groups())
         else:
             return None
 
