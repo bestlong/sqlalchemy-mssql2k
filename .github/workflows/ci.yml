@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  # ── 1. 安裝與 import 檢查（不需要 DB）──────────────────────────────
+  lint:
+    name: Install & import check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install package
+        run: uv pip install -e ".[dev]" --system
+
+      - name: Import check
+        run: python -c "import sqlalchemy_mssql2k; print('OK:', sqlalchemy_mssql2k.__version__)"
+
+  # ── 2. 整合測試（需要 SQL Server 2000，透過 Secret 提供連線）────────
+  integration:
+    name: Integration tests (SQL Server 2000)
+    runs-on: ubuntu-latest
+    # 只有設定了 MSSQL2K_DB_URL secret 才執行
+    if: ${{ vars.MSSQL2K_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install package
+        run: uv pip install -e ".[dev]" --system
+
+      - name: Write setup.cfg
+        env:
+          DB_URL: ${{ secrets.MSSQL2K_DB_URL }}
+        run: |
+          cat > setup.cfg << 'EOF'
+          [sqla_testing]
+          requirement_cls = sqlalchemy_mssql2k.requirements:Requirements
+          profile_file = test/profiles.txt
+
+          [db]
+          EOF
+          echo "default=${DB_URL}" >> setup.cfg
+
+      - name: Run tests
+        run: |
+          pytest test/ -q --no-header -p no:warnings \
+            --override-ini="addopts=--tb short -r fxX"

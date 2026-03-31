@@ -110,3 +110,33 @@ uv run pytest test/ -q --no-header -p no:warnings \
 | `LIMIT/OFFSET`（SQL 2000 無 `ROW_NUMBER`） | 27 |
 | `OUTPUT` 子句（SQL 2000 不支援） | 6 |
 | 其他 SQL 2000 不支援功能 | 其餘 |
+
+---
+
+## 五、GitHub Actions CI
+
+CI 分兩個 job：
+
+| Job | 觸發條件 | 說明 |
+|-----|---------|------|
+| `lint` | 每次 push / PR | 安裝套件 + import 檢查，不需要 DB |
+| `integration` | `MSSQL2K_ENABLED = true` | 完整測試，需連線 SQL Server 2000 |
+
+### 啟用整合測試
+
+在 GitHub repo 設定以下兩項：
+
+**Settings → Secrets and variables → Actions → Secrets**
+
+| Name | Value |
+|------|-------|
+| `MSSQL2K_DB_URL` | `mssql2k+pymssql://pytest_user:Pytest%402000@hostname:1433/PYTEST?charset=utf8` |
+
+**Settings → Secrets and variables → Actions → Variables**
+
+| Name | Value |
+|------|-------|
+| `MSSQL2K_ENABLED` | `true` |
+
+> `MSSQL2K_ENABLED` 設為 Variable（非 Secret）是因為它控制 job 的 `if` 條件，Secret 無法用於 `if` 判斷式。
+
