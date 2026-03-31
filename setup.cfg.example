@@ -1,2 +1,2 @@
 [db]
-default=mssql2k+pymssql://pytest_user:Pytest@2000@hostname:1433/PYTEST?charset=utf8
+default=mssql2k+pymssql://pytest_user:Pytest%402000@hostname:1433/PYTEST?charset=utf8

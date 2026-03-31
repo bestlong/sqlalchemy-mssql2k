@@ -75,13 +75,13 @@ uv pip install -e ".[dev]"
 
 ```ini
 [db]
-default=mssql2k+pymssql://pytest_user:Pytest@2000@hostname:1433/PYTEST?charset=utf8
+default=mssql2k+pymssql://pytest_user:Pytest%402000@hostname:1433/PYTEST?charset=utf8
 ```
 
 | 欄位 | 說明 |
 |------|------|
 | `pytest_user` | 具備 `db_owner` 的測試帳號 |
-| `Pytest@2000` | 對應密碼 |
+| `Pytest%402000` | 對應密碼（`Pytest@2000`，`@` URL encode 為 `%40`） |
 | `hostname:1433` | SQL Server 2000 主機與連接埠 |
 | `PYTEST` | 測試資料庫名稱 |
 | `charset=utf8` | 字元集，建議保留 |
