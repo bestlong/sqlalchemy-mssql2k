@@ -195,8 +195,9 @@ class Requirements(SuiteRequirements):
 
     @property
     def schemas(self):
-        """test_schema user does not exist in the SQL Server 2000 test DB."""
-        return exclusions.closed()
+        """test_schema and test_schema_2 users exist in the SQL Server 2000
+        test DB."""
+        return exclusions.open()
 
     @property
     def array_type(self):

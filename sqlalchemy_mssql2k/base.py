@@ -3380,6 +3380,19 @@ class MSDialect(default.DefaultDialect):
 
     @reflection.cache
     def get_schema_names(self, connection, **kw):
+        if (
+            self.server_version_info is None
+            or self.server_version_info < MS_2005_VERSION
+        ):
+            # SQL 2000: schemas are user-based; use sysusers excluding roles
+            result = connection.execute(
+                sql.text(
+                    "SELECT name FROM sysusers"
+                    " WHERE issqlrole = 0 AND isapprole = 0"
+                    " ORDER BY name"
+                )
+            )
+            return [r[0] for r in result]
         s = sql.select(ischema.schemata.c.schema_name).order_by(
             ischema.schemata.c.schema_name
         )
@@ -3668,10 +3681,11 @@ where
                     " JOIN syscolumns sc ON sc.id = sik.id"
                     "  AND sc.colid = sik.colid"
                     " WHERE t.name = :tablename"
+                    "  AND USER_NAME(t.uid) = :owner"
                     "  AND c.xtype = 'UQ'"
                     " ORDER BY c.name, sik.keyno"
                 ),
-                {"tablename": tablename},
+                {"tablename": tablename, "owner": owner},
             )
             constraints = {}
             for row in rp:
@@ -4154,6 +4168,7 @@ SELECT
 FROM sysforeignkeys sfk
 LEFT JOIN INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS rc
     ON rc.constraint_name = OBJECT_NAME(sfk.constid)
+    AND rc.constraint_schema = USER_NAME(OBJECTPROPERTY(sfk.fkeyid, 'OwnerId'))
 WHERE OBJECT_NAME(sfk.fkeyid) = :tablename
     AND USER_NAME(OBJECTPROPERTY(sfk.fkeyid, 'OwnerId')) = :owner
 ORDER BY OBJECT_NAME(sfk.constid), sfk.keyno
