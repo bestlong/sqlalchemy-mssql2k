@@ -1,0 +1,2 @@
+[db]
+default=mssql2k+pymssql://username:password@hostname:1433/dbname?charset=utf8
