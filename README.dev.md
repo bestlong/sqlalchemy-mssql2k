@@ -62,7 +62,6 @@ EXEC sp_addrolemember 'db_datawriter','test_schema_2'
 ## 二、Python 環境設定
 
 ```shell
-# 建立虛擬環境並安裝依賴
 uv venv
 source .venv/bin/activate
 uv pip install -e ".[dev]"
@@ -111,17 +110,3 @@ uv run pytest test/ -q --no-header -p no:warnings \
 | `LIMIT/OFFSET`（SQL 2000 無 `ROW_NUMBER`） | 27 |
 | `OUTPUT` 子句（SQL 2000 不支援） | 6 |
 | 其他 SQL 2000 不支援功能 | 其餘 |
-
----
-
-## 附錄：已知 SQL Server 2000 限制
-
-| 功能 | 說明 |
-|------|------|
-| `LIMIT / OFFSET` | 無 `ROW_NUMBER()`，不支援 |
-| `OUTPUT` 子句 | `INSERT/UPDATE/DELETE RETURNING` 不可用 |
-| `VARCHAR(MAX)` | 需改用 `TEXT` / `NTEXT` |
-| `DATETIME` 精度 | 最小間隔約 3.33ms，不支援微秒 |
-| `IS DISTINCT FROM` | 無原生語法，且 `INTERSECT` 不存在 |
-| `INFORMATION_SCHEMA.SCHEMATA` | 不回傳真實 owner 清單，需改查 `sysusers` |
-| JSON | SQL Server 2016+ 功能，不支援 |
