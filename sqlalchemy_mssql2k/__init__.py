@@ -9,7 +9,6 @@ __version__ = "0.0.1.dev0"
 
 from sqlalchemy.dialects import registry as _registry
 
-from . import adodbapi  # noqa
 from . import base  # noqa
 from . import pymssql  # noqa
 from . import pyodbc  # noqa

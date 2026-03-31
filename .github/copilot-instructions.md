@@ -49,7 +49,6 @@ sqlalchemy_mssql2k/
 ├── json.py            # JSON 型別與 JSON_VALUE / JSON_QUERY 支援
 ├── pymssql.py         # PyMSSQL driver dialect（推薦使用）
 ├── pyodbc.py          # PyODBC driver dialect
-├── adodbapi.py        # ADO DB API dialect（Windows-only）
 ├── provision.py       # 測試資料庫佈建
 ├── requirements.py    # 測試需求/排除清單
 └── __init__.py        # 版本、型別匯出、dialect 登錄
@@ -64,8 +63,7 @@ sqlalchemy_mssql2k/
 ```
 MSDialect (base.py)
 ├── MSDialect_pymssql (pymssql.py)
-├── MSDialect_pyodbc  (pyodbc.py)
-└── MSDialect_adodbapi (adodbapi.py)
+└── MSDialect_pyodbc  (pyodbc.py)
 ```
 
 ### Compiler 類別（全在 base.py）
