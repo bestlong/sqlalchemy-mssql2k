@@ -11,7 +11,6 @@ from sqlalchemy.dialects import registry as _registry
 
 from . import base  # noqa
 from . import pymssql  # noqa
-from . import pyodbc  # noqa
 from .base import BIGINT
 from .base import BINARY
 from .base import BIT

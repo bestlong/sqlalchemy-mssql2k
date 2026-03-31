@@ -46,9 +46,7 @@ Pytest 預設參數（定義於 `setup.cfg`）：
 sqlalchemy_mssql2k/
 ├── base.py            # 核心 dialect（MSDialect）、compiler、type 類別（~4000 行）
 ├── information_schema.py  # INFORMATION_SCHEMA 資料表映射（用於 metadata reflection）
-├── json.py            # JSON 型別與 JSON_VALUE / JSON_QUERY 支援
 ├── pymssql.py         # PyMSSQL driver dialect（推薦使用）
-├── pyodbc.py          # PyODBC driver dialect
 ├── provision.py       # 測試資料庫佈建
 ├── requirements.py    # 測試需求/排除清單
 └── __init__.py        # 版本、型別匯出、dialect 登錄
@@ -62,8 +60,7 @@ sqlalchemy_mssql2k/
 
 ```
 MSDialect (base.py)
-├── MSDialect_pymssql (pymssql.py)
-└── MSDialect_pyodbc  (pyodbc.py)
+└── MSDialect_pymssql (pymssql.py)
 ```
 
 ### Compiler 類別（全在 base.py）
@@ -144,7 +141,6 @@ class MY_TYPE(sqltypes.TypeEngine):
 
 ```
 mssql2k+pymssql://user:pass@host:port/dbname?charset=utf8
-mssql+pyodbc://user:pass@dsn
 ```
 
 ## Known Issues
