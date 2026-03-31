@@ -12,3 +12,6 @@ __pycache__/
 .eggs/
 *.egg-info/
 build/
+
+# Local test DB credentials — copy setup.cfg.example and fill in
+setup.cfg
