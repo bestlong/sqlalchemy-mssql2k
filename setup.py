@@ -9,14 +9,14 @@ v = open(
 VERSION = re.compile(r'.*__version__ = "(.*?)"', re.S).match(v.read()).group(1)
 v.close()
 
-readme = os.path.join(os.path.dirname(__file__), "README.rst")
+readme = os.path.join(os.path.dirname(__file__), "README.md")
 
 setup(
     name="sqlalchemy-mssql2k",
     version=VERSION,
     description="SQLAlchemy dialect for MS SQL 2000",
     long_description=open(readme).read(),
-    long_description_content_type="text/x-rst",
+    long_description_content_type="text/markdown",
     url="https://github.com/bestlong/sqlalchemy-mssql2k",
     author="Shao Yu-Lung (Allen)",
     author_email="bestlong168@gmail.com",

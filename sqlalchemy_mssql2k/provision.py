@@ -47,14 +47,6 @@ def _mssql_drop_db(cfg, eng, ident):
 
 def _mssql_drop_ignore(conn, ident):
     try:
-        # typically when this happens, we can't KILL the session anyway,
-        # so let the cleanup process drop the DBs
-        # for row in conn.execute(
-        #     "select session_id from sys.dm_exec_sessions "
-        #        "where database_id=db_id('%s')" % ident):
-        #    log.info("killing SQL server session %s", row['session_id'])
-        #    conn.execute("kill %s" % row['session_id'])
-
         conn.execute("drop database %s" % ident)
         log.info("Reaped db: %s", ident)
         return True

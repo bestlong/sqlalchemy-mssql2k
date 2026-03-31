@@ -1,17 +1,17 @@
 [project]
 name = "sqlalchemy-mssql2k"
-version = "0.1.0"
+version = "0.0.1.dev0"
 description = "A SQLAlchemy dialect for Microsoft SQL Server 2000"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.8"
 dependencies = [
-    "sqlalchemy>=2.0.48",
+    "sqlalchemy>=2.0.0",
     "pymssql>=2.0.0",
 ]
 
 [project.optional-dependencies]
 mypy = ["mypy"]
-dev = ["mypy", "pymssql", "sqlalchemy>=2.0.48"]
+dev = ["mypy", "pymssql", "sqlalchemy>=2.0.0"]
 
 [tool.pytest.ini_options]
 addopts = "--tb native -v -r fxX --maxfail=25 -p no:warnings"
