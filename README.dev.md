@@ -24,7 +24,7 @@ CREATE DATABASE PYTEST
 
 ```sql
 -- 建立 SQL Server 登入
-EXEC sp_addlogin 'pytest_user', 'your_password'
+EXEC sp_addlogin 'pytest_user', 'Pytest@2000'
 
 -- 加入資料庫使用者並設為 db_owner
 USE PYTEST
@@ -39,8 +39,8 @@ SQL Server 2000 以使用者（user）作為 schema，因此需要建立對應�
 
 ```sql
 -- 建立登入（以 sa 執行）
-EXEC sp_addlogin 'test_schema',   'your_password'
-EXEC sp_addlogin 'test_schema_2', 'your_password'
+EXEC sp_addlogin 'test_schema',   'Pytest@2000'
+EXEC sp_addlogin 'test_schema_2', 'Pytest@2000'
 
 -- 加入 PYTEST 資料庫使用者並授予必要角色（以 db_owner 執行）
 USE PYTEST
@@ -75,13 +75,13 @@ uv pip install -e ".[dev]"
 
 ```ini
 [db]
-default=mssql2k+pymssql://pytest_user:your_password@hostname:1433/PYTEST?charset=utf8
+default=mssql2k+pymssql://pytest_user:Pytest@2000@hostname:1433/PYTEST?charset=utf8
 ```
 
 | 欄位 | 說明 |
 |------|------|
 | `pytest_user` | 具備 `db_owner` 的測試帳號 |
-| `your_password` | 對應密碼 |
+| `Pytest@2000` | 對應密碼 |
 | `hostname:1433` | SQL Server 2000 主機與連接埠 |
 | `PYTEST` | 測試資料庫名稱 |
 | `charset=utf8` | 字元集，建議保留 |
