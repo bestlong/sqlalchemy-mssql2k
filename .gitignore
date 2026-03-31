@@ -15,3 +15,6 @@ build/
 
 # Local test DB credentials — copy setup.cfg.example and fill in
 setup.cfg
+
+# uv lock file (library project — users resolve their own dependencies)
+uv.lock
